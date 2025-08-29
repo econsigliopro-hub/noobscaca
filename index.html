@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Les Vrais Noobs</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111122">
+  <style>html{background:#0b0b12}</style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="splash">
+    <img src="logo.png" alt="logo" class="splash-logo">
+    <div class="splash-title">Les Vrais Noobs</div>
+    <div class="loader"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="logo">
+      <div>
+        <h1>Les Vrais Noobs</h1>
+        <small id="subtitle">La soirée parfaite</small>
+      </div>
+    </div>
+    <div class="actions">
+      <select id="themeSelect" title="Thème">
+        <option value="neon">Néon</option>
+        <option value="tropical">Tropical</option>
+        <option value="gold">Gold</option>
+      </select>
+      <button id="installBtn" class="ghost">Installer</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <section class="panel">
+      <h2>Joueurs</h2>
+      <div class="row">
+        <input id="playerName" placeholder="Prénom" />
+        <input id="playerAvatar" placeholder="Avatar (emoji)" maxlength="2" />
+        <button id="addPlayer" class="primary">+ Ajouter</button>
+      </div>
+      <div class="players" id="players"></div>
+      <div class="row" id="teamRow" hidden>
+        <button id="autoTeams" class="secondary">Auto équipes</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Mode de jeu</h2>
+      <div class="modes">
+        <button class="mode active" data-mode="classic">Classique</button>
+        <button class="mode" data-mode="duo">Duo ❤️</button>
+        <button class="mode" data-mode="teams">Équipe 🥂</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Catégories</h2>
+      <div class="cats">
+        <button class="cat soft active" data-cat="Soft">Soft</button>
+        <button class="cat hot" data-cat="Hot">Hot</button>
+        <button class="cat ultra" data-cat="Ultra">Ultra Spicy</button>
+        <button class="cat custom" data-cat="Custom">Custom</button>
+      </div>
+      <div class="row">
+        <input id="customText" placeholder="Ta carte perso (question/action)">
+        <button id="addCustom" class="secondary">Ajouter à Custom</button>
+      </div>
+    </section>
+
+    <section class="panel gameplay">
+      <div class="turn">
+        <div>Tour de <span id="turnName">—</span></div>
+        <div class="scoreboard">
+          <span>Points: <b id="points">0</b></span>
+          <span>Gorgées: <b id="sips">0</b></span>
+          <span>Catégorie: <b id="catLabel">Soft</b></span>
+        </div>
+      </div>
+
+      <div class="table">
+        <div id="card" class="card">
+          <div class="card-inner">
+            <div class="card-front">Clique “Piocher”</div>
+            <div class="card-back" id="cardText">...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="drawBtn" class="primary">🎴 Piocher</button>
+        <button id="acceptBtn" class="success">✅ Accepté</button>
+        <button id="refuseBtn" class="danger">🚫 Refus</button>
+        <button id="miniBtn" class="secondary">🎲 Minijeux</button>
+      </div>
+
+      <div class="timer">
+        <label>Shot timer (min):</label>
+        <input id="shotEvery" type="number" min="0" max="60" value="10">
+        <button id="startTimer" class="ghost">Démarrer</button>
+        <button id="stopTimer" class="ghost">Stop</button>
+        <span id="timerLeft"></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Stats</h2>
+      <div id="stats"></div>
+      <button id="endGame" class="ghost">Terminer la partie</button>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-content">
+      <button class="close" id="closeModal">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <audio id="sndPop"></audio>
+  <audio id="sndClick"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
